@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<title>Weazle News - Édition Spéciale</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background-color: #f4f1e8;
+  }
+  .header {
+    background-color: #b30000;
+    color: white;
+    text-align: center;
+    padding: 20px;
+  }
+  .container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    padding: 40px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  }
+  h1 {
+    margin-top: 0;
+  }
+  .nav {
+    text-align: center;
+    margin-top: 30px;
+  }
+  button {
+    background-color: #b30000;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #800000;
+  }
+  .page {
+    display: none;
+  }
+  .page.active {
+    display: block;
+  }
+  .footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 14px;
+    color: gray;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>WEAZLE NEWS</h1>
+  <p>L'information au cœur de la ville</p>
+</div>
+
+<div class="container">
+
+  <div id="page1" class="page active">
+    <h2>ÉDITION SPÉCIALE</h2>
+    <p><strong>Titre principal :</strong> Incident majeur en ville</p>
+    <p>Un événement grave est survenu récemment. Nos équipes enquêtent afin d’apporter des informations vérifiées et complètes à la population.</p>
+  </div>
+
+  <div id="page2" class="page">
+    <h2>Enquête en cours</h2>
+    <p>Selon nos premières informations, plusieurs témoins évoquent une situation préoccupante. Les autorités ont été saisies et une enquête est en cours.</p>
+  </div>
+
+  <div id="page3" class="page">
+    <h2>Interview exclusive</h2>
+    <p>Nous donnons la parole aux différents acteurs concernés. Vous souhaitez témoigner ? Contactez la rédaction.</p>
+  </div>
+
+  <div class="nav">
+    <button onclick="prevPage()">◀ Page précédente</button>
+    <button onclick="nextPage()">Page suivante ▶</button>
+  </div>
+
+  <div class="footer">
+    © 2026 Weazle News - Tous droits réservés
+  </div>
+
+</div>
+
+<script>
+let currentPage = 1;
+const totalPages = 3;
+
+function showPage(page) {
+  for (let i = 1; i <= totalPages; i++) {
+    document.getElementById("page" + i).classList.remove("active");
+  }
+  document.getElementById("page" + page).classList.add("active");
+}
+
+function nextPage() {
+  if (currentPage < totalPages) {
+    currentPage++;
+    showPage(currentPage);
+  }
+}
+
+function prevPage() {
+  if (currentPage > 1) {
+    currentPage--;
+    showPage(currentPage);
+  }
+}
+</script>
+
+</body>
+</html>
